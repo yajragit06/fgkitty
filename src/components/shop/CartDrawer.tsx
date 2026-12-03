@@ -34,7 +34,8 @@ export function CartDrawer({ locale, dict }: { locale: Locale; dict: Dictionary[
   if (!hydrated || !isOpen) return null;
 
   const lines = commerce.resolveCart(items);
-  const subtotal = lines.reduce((s, l) => s + l.unitPrice * l.item.qty, 0);
+  const subtotal = lines.reduce((s, l) => s + (l.unitPrice ?? 0) * l.item.qty, 0);
+  const hasTbc = lines.some((l) => l.unitPrice == null);
   const checkoutUrl = lines.length ? commerce.checkout(items, locale, branchId).url : "#";
 
   return (
@@ -75,7 +76,9 @@ export function CartDrawer({ locale, dict }: { locale: Locale; dict: Dictionary[
                         <p className="truncate font-medium">{t(product.name, locale)}</p>
                         {variantLabel && <p className="text-sm text-muted">{variantLabel}</p>}
                       </div>
-                      <p className="shrink-0 font-semibold">{formatPrice(unitPrice * item.qty, locale)}</p>
+                      <p className={`shrink-0 text-right ${unitPrice == null ? "text-xs text-muted" : "font-semibold"}`}>
+                        {unitPrice == null ? dict.priceTbc : formatPrice(unitPrice * item.qty, locale)}
+                      </p>
                     </div>
                     <div className="mt-auto flex items-center justify-between pt-2">
                       <div className="flex items-center rounded-full border border-line bg-white">
@@ -129,8 +132,9 @@ export function CartDrawer({ locale, dict }: { locale: Locale; dict: Dictionary[
               </label>
               <div className="flex justify-between text-lg font-bold">
                 <span>{dict.subtotal}</span>
-                <span data-testid="cart-subtotal">{formatPrice(subtotal, locale)}</span>
+                <span data-testid="cart-subtotal">{subtotal > 0 ? formatPrice(subtotal, locale) : "—"}</span>
               </div>
+              {hasTbc && <p className="-mt-2 text-xs text-muted">{dict.someTbc}</p>}
               <a
                 href={checkoutUrl}
                 target="_blank"

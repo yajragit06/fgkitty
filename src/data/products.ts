@@ -1,8 +1,10 @@
 import type { Localized } from "@/i18n/config";
 
 /**
- * Product catalog. Everything here is PLACEHOLDER data —
- * replace names, prices and images with the shop's real stock.
+ * Product catalog.
+ * - Products marked `real: true` come from FG Kitty's own posters (brands they stock).
+ *   Their prices are not known yet, so priceBND is null → shown as "Price on request".
+ * - Everything else is PLACEHOLDER data — replace with the shop's real stock.
  * The shape is designed to map cleanly onto Shopify / Stripe products later.
  */
 
@@ -25,7 +27,8 @@ export const categories: Category[] = [
 export type ProductVariant = {
   id: string;
   label: string;
-  priceBND: number;
+  /** null = price on request */
+  priceBND: number | null;
   inStock: boolean;
 };
 
@@ -35,84 +38,129 @@ export type Product = {
   name: Localized;
   description: Localized;
   category: CategoryId;
-  /** Base price in BND (used when a product has no variants). */
-  priceBND: number;
+  /** Base price in BND (used when a product has no variants). null = price on request. */
+  priceBND: number | null;
   images: string[];
   variants?: ProductVariant[];
   inStock: boolean;
   tags?: string[];
   featured?: boolean;
+  /** true = real product the shop stocks (from their posters) */
+  real?: boolean;
 };
 
 const img = (c: CategoryId) => [`/images/products/${c}.svg`];
+const poster = (name: string) => [`/images/posters/${name}.jpg`];
 
 export const products: Product[] = [
+  // ── Real products (from FG Kitty posters) — TODO: add prices ──
   {
-    id: "p-001",
-    slug: "premium-dry-food-adult",
+    id: "r-happy-cat-adult",
+    slug: "happy-cat-adult-dry-kibbles",
     category: "food",
-    priceBND: 18.9,
-    images: img("food"),
+    priceBND: null,
+    images: poster("happy-cat-adult-kibbles"),
     inStock: true,
     featured: true,
-    tags: ["adult", "dry"],
-    name: { en: "Premium Dry Food — Adult", ms: "Makanan Kering Premium — Dewasa" },
+    real: true,
+    tags: ["adult", "dry", "happy-cat"],
+    name: { en: "Happy Cat Adult Dry Kibbles", ms: "Makanan Kering Dewasa Happy Cat" },
     description: {
-      en: "Complete, balanced dry food for adult cats. High protein for healthy muscles and a shiny coat.",
-      ms: "Makanan kering lengkap dan seimbang untuk kucing dewasa. Tinggi protein untuk otot sihat dan bulu berkilat.",
+      en: "Premium adult dry food for cats 1+ years. Choose your cat's favourite flavour — beef, lamb, salmon or duck — plus an indoor recipe.",
+      ms: "Makanan kering premium untuk kucing dewasa 1 tahun ke atas. Pilih perisa kegemaran kucing anda — daging lembu, kambing, salmon atau itik — serta resipi dalam rumah.",
     },
     variants: [
-      { id: "1-2kg", label: "1.2 kg", priceBND: 18.9, inStock: true },
-      { id: "3kg", label: "3 kg", priceBND: 39.9, inStock: true },
-      { id: "7kg", label: "7 kg", priceBND: 79.0, inStock: false },
+      { id: "salmon", label: "Atlantic Salmon", priceBND: null, inStock: true },
+      { id: "beef", label: "Bavarian Beef", priceBND: null, inStock: true },
+      { id: "lamb", label: "Farm Lamb", priceBND: null, inStock: true },
+      { id: "duck", label: "Farm Duck", priceBND: null, inStock: true },
+      { id: "indoor", label: "Indoor Atlantic Salmon", priceBND: null, inStock: true },
     ],
   },
   {
-    id: "p-002",
-    slug: "kitten-wet-food-pouch",
+    id: "r-me-o-persian",
+    slug: "me-o-persian-kibble",
     category: "food",
-    priceBND: 1.6,
-    images: img("food"),
+    priceBND: null,
+    images: poster("me-o-persian-kibble"),
     inStock: true,
-    tags: ["kitten", "wet"],
-    name: { en: "Kitten Wet Food Pouch", ms: "Makanan Basah Anak Kucing (Pek)" },
+    featured: true,
+    real: true,
+    tags: ["persian", "dry", "me-o"],
+    name: { en: "Me-O Persian Kibble", ms: "Makanan Kering Me-O Persian" },
     description: {
-      en: "Soft, tender chunks in gravy made for growing kittens.",
-      ms: "Ketulan lembut dalam kuah untuk anak kucing yang sedang membesar.",
+      en: "Complete and balanced nutrition made for Persians — for healthy skin and a shiny coat, hairball management and digestive support.",
+      ms: "Nutrisi lengkap dan seimbang khas untuk kucing Parsi — untuk kulit sihat dan bulu berkilat, kawalan bola rambut dan sokongan pencernaan.",
     },
     variants: [
-      { id: "single", label: "1 pouch", priceBND: 1.6, inStock: true },
-      { id: "box-12", label: "Box of 12", priceBND: 17.5, inStock: true },
+      { id: "persian-cat", label: "Persian Cat (1+ yrs, anti-hairball)", priceBND: null, inStock: true },
+      { id: "persian-kitten", label: "Persian Kitten", priceBND: null, inStock: true },
     ],
   },
   {
-    id: "p-003",
-    slug: "creamy-lickable-treats",
+    id: "r-sparkles-purrfectlicious",
+    slug: "sparkles-purrfectlicious-treats",
     category: "food",
-    priceBND: 6.5,
-    images: img("food"),
+    priceBND: null,
+    images: poster("promo-1010-treats"),
     inStock: true,
     featured: true,
-    name: { en: "Creamy Lickable Treats (4 pack)", ms: "Snek Krim Jilat (4 batang)" },
+    real: true,
+    tags: ["treats", "freeze-dried", "sparkles"],
+    name: { en: "Sparkles Purrfectlicious Freeze-Dried Treats", ms: "Snek Beku-Kering Sparkles Purrfectlicious" },
     description: {
-      en: "The treat cats go crazy for. Great for bonding, training and hiding pills.",
-      ms: "Snek kegemaran kucing. Sesuai untuk bermesra, latihan dan menyembunyikan ubat.",
+      en: "Healthy, tasty, natural freeze-dried bites cats love — great for rewards and training.",
+      ms: "Snek beku-kering yang sihat, sedap dan semula jadi kegemaran kucing — sesuai untuk ganjaran dan latihan.",
     },
+    variants: [
+      { id: "soft-duck", label: "Meaty Bites — Soft Duck", priceBND: null, inStock: true },
+      { id: "chicken-cod", label: "Meaty Bites — Chicken & Cod Sandwich", priceBND: null, inStock: true },
+      { id: "duck", label: "100% Natural Freeze-Dried Duck", priceBND: null, inStock: true },
+      { id: "chicken-catnip", label: "Crunchy & Creamy — Chicken & Catnip", priceBND: null, inStock: true },
+    ],
   },
   {
-    id: "p-004",
-    slug: "tofu-clumping-litter",
+    id: "r-gaviar-creamy",
+    slug: "gaviar-creamy-lickable-treat",
+    category: "food",
+    priceBND: null,
+    images: poster("promo-1010-treats"),
+    inStock: true,
+    real: true,
+    tags: ["treats", "lickable", "gaviar"],
+    name: { en: "Gaviar+ Creamy Lickable Treat (5 × 10g)", ms: "Snek Jilat Gaviar+ Creamy (5 × 10g)" },
+    description: {
+      en: "Creamy lickable cat treat in 10g sticks — perfect for bonding, hydration and hiding pills.",
+      ms: "Snek krim jilat dalam batang 10g — sesuai untuk bermesra, hidrasi dan menyembunyikan ubat.",
+    },
+    variants: [
+      { id: "catnip-fish", label: "Catnip & Ocean Fish", priceBND: null, inStock: true },
+      { id: "caviar-duck", label: "Caviar & Duck", priceBND: null, inStock: true },
+      { id: "caviar-fish", label: "Caviar & Ocean Fish", priceBND: null, inStock: true },
+      { id: "caviar-chicken", label: "Caviar & Chicken", priceBND: null, inStock: true },
+    ],
+  },
+  {
+    id: "r-pawsagree-cassava",
+    slug: "pawsagree-cassava-cat-litter",
     category: "litter",
-    priceBND: 12.0,
-    images: img("litter"),
+    priceBND: null,
+    images: poster("pawsagree-cassava-litter"),
     inStock: true,
     featured: true,
-    name: { en: "Tofu Clumping Litter 6L", ms: "Pasir Tauhu Menggumpal 6L" },
+    real: true,
+    tags: ["litter", "cassava", "pawsagree"],
+    name: { en: "Pawsagree Cassava Cat Litter 2.5kg", ms: "Pasir Kucing Ubi Kayu Pawsagree 2.5kg" },
     description: {
-      en: "Low-dust, flushable plant-based litter with strong odour control.",
-      ms: "Pasir berasaskan tumbuhan, kurang debu, boleh dibuang ke tandas dan mengawal bau.",
+      en: "Plant-based cassava litter with superb odour control. Flushable, low dust and fast clumping.",
+      ms: "Pasir kucing berasaskan ubi kayu dengan kawalan bau yang hebat. Boleh dibuang ke tandas, kurang debu dan cepat menggumpal.",
     },
+    variants: [
+      { id: "jasmine", label: "Jasmine", priceBND: null, inStock: true },
+      { id: "cherry-blossom", label: "Cherry Blossom", priceBND: null, inStock: true },
+    ],
   },
+  // ── Sample products (placeholders) ──
   {
     id: "p-005",
     slug: "covered-litter-box",
@@ -146,8 +194,7 @@ export const products: Product[] = [
     priceBND: 89.0,
     images: img("toys"),
     inStock: true,
-    featured: true,
-    name: { en: "Cat Tree Tower (120cm)", ms: "Menara Pokok Kucing (120cm)" },
+        name: { en: "Cat Tree Tower (120cm)", ms: "Menara Pokok Kucing (120cm)" },
     description: {
       en: "Multi-level scratching tower with condo, perches and hanging toys.",
       ms: "Menara penggaru pelbagai tingkat dengan rumah kecil, tempat bertenggek dan mainan.",
@@ -160,8 +207,7 @@ export const products: Product[] = [
     priceBND: 28.0,
     images: img("beds"),
     inStock: true,
-    featured: true,
-    name: { en: "Donut Plush Bed", ms: "Katil Donut Gebu" },
+        name: { en: "Donut Plush Bed", ms: "Katil Donut Gebu" },
     description: {
       en: "Ultra-soft calming bed with raised rim for cats who love to curl up.",
       ms: "Katil sangat lembut dengan bibir tinggi untuk kucing yang suka bergulung.",

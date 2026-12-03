@@ -51,7 +51,7 @@ export default async function ProductPage({ params }: Params) {
     offers: {
       "@type": "Offer",
       priceCurrency: site.currency,
-      price: product.priceBND,
+      ...(product.priceBND != null ? { price: product.priceBND } : {}),
       availability: product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
     },
   };
@@ -64,7 +64,7 @@ export default async function ProductPage({ params }: Params) {
       </Link>
 
       <div className="mt-6 grid gap-10 md:grid-cols-2 lg:gap-16">
-        <div className="relative aspect-square overflow-hidden rounded-[2rem] bg-sand">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-sand md:sticky md:top-24 md:self-start">
           <Image
             src={product.images[0]}
             alt={t(product.name, locale)}

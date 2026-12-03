@@ -28,6 +28,16 @@ const en = {
     stat1: "Branches in Brunei",
     stat2: "Open daily",
   },
+  carousel: {
+    label: "Featured products and promotions",
+    prev: "Previous slide",
+    next: "Next slide",
+    goTo: "Go to slide",
+    pause: "Pause slideshow",
+    play: "Play slideshow",
+    slide: "slide",
+    of: "of",
+  },
   features: {
     eyebrow: "What we offer",
     title: "Made for cats. Loved by their humans.",
@@ -83,6 +93,8 @@ const en = {
     featured: "Customer favourites",
     placeholderNote: "Sample products — the real catalogue is coming soon.",
     empty: "No products in this category yet.",
+    priceOnRequest: "Price on request",
+    flavour: "Flavour / variant",
   },
   cart: {
     title: "Your cart",
@@ -95,6 +107,8 @@ const en = {
     note: "We'll confirm stock, total and pick-up time on WhatsApp.",
     increase: "Increase quantity",
     decrease: "Decrease quantity",
+    priceTbc: "Price to be confirmed",
+    someTbc: "Some prices will be confirmed on WhatsApp.",
   },
   services: {
     title: "Services",

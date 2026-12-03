@@ -72,18 +72,22 @@ export function buildBookingMessage(d: BookingDetails, locale: Locale): string {
   return lines.join("\n");
 }
 
-export type OrderLine = { name: string; variant?: string; qty: number; unitPrice: number };
+export type OrderLine = { name: string; variant?: string; qty: number; unitPrice: number | null };
 
 const orderCopy = {
   en: {
     hi: `Hi ${site.shortName}! I'd like to order:`,
     subtotal: "Subtotal",
+    tbc: "price to confirm",
+    plusTbc: "+ items with price to confirm",
     branch: "Pick-up branch",
     end: "Please confirm stock and total. Thank you!",
   },
   ms: {
     hi: `Salam ${site.shortName}! Saya ingin memesan:`,
     subtotal: "Jumlah kecil",
+    tbc: "harga untuk disahkan",
+    plusTbc: "+ item dengan harga untuk disahkan",
     branch: "Cawangan ambil",
     end: "Mohon sahkan stok dan jumlah. Terima kasih!",
   },
@@ -95,13 +99,16 @@ export function buildOrderMessage(
   branchName?: string,
 ): string {
   const c = orderCopy[locale];
-  const subtotal = items.reduce((s, i) => s + i.qty * i.unitPrice, 0);
+  const subtotal = items.reduce((s, i) => s + i.qty * (i.unitPrice ?? 0), 0);
+  const hasTbc = items.some((i) => i.unitPrice == null);
   const lines = [c.hi, ""];
   for (const i of items) {
     const label = i.variant ? `${i.name} (${i.variant})` : i.name;
-    lines.push(`• ${i.qty} × ${label} — ${formatPrice(i.qty * i.unitPrice, locale)}`);
+    const price = i.unitPrice == null ? c.tbc : formatPrice(i.qty * i.unitPrice, locale);
+    lines.push(`• ${i.qty} × ${label} — ${price}`);
   }
-  lines.push("", `${c.subtotal}: ${formatPrice(subtotal, locale)}`);
+  if (subtotal > 0) lines.push("", `${c.subtotal}: ${formatPrice(subtotal, locale)}${hasTbc ? ` ${c.plusTbc}` : ""}`);
+  else lines.push("");
   if (branchName) lines.push(`${c.branch}: ${branchName}`);
   lines.push("", c.end);
   return lines.join("\n");

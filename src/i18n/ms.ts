@@ -30,6 +30,16 @@ const ms: Dictionary = {
     stat1: "Cawangan di Brunei",
     stat2: "Buka setiap hari",
   },
+  carousel: {
+    label: "Produk pilihan dan promosi",
+    prev: "Slaid sebelumnya",
+    next: "Slaid seterusnya",
+    goTo: "Pergi ke slaid",
+    pause: "Jeda tayangan slaid",
+    play: "Main tayangan slaid",
+    slide: "slaid",
+    of: "daripada",
+  },
   features: {
     eyebrow: "Apa yang kami tawarkan",
     title: "Dibuat untuk kucing. Disayangi pemiliknya.",
@@ -85,6 +95,8 @@ const ms: Dictionary = {
     featured: "Pilihan pelanggan",
     placeholderNote: "Produk contoh — katalog sebenar akan datang.",
     empty: "Tiada produk dalam kategori ini lagi.",
+    priceOnRequest: "Harga atas permintaan",
+    flavour: "Perisa / pilihan",
   },
   cart: {
     title: "Troli anda",
@@ -97,6 +109,8 @@ const ms: Dictionary = {
     note: "Kami akan sahkan stok, jumlah dan masa ambil di WhatsApp.",
     increase: "Tambah kuantiti",
     decrease: "Kurang kuantiti",
+    priceTbc: "Harga akan disahkan",
+    someTbc: "Sesetengah harga akan disahkan di WhatsApp.",
   },
   services: {
     title: "Perkhidmatan",

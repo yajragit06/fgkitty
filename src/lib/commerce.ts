@@ -18,7 +18,8 @@ export type ResolvedLine = {
   item: CartItem;
   product: Product;
   variantLabel?: string;
-  unitPrice: number;
+  /** null = price on request */
+  unitPrice: number | null;
 };
 
 /** Result of starting a checkout or booking: where to send the user. */
