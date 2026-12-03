@@ -34,11 +34,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       locale: locale === "ms" ? "ms_BN" : "en_BN",
       type: "website",
     },
-    icons: { icon: "/icon.svg" },
   };
 }
 
-export const viewport: Viewport = { themeColor: "#fffaf3" };
+export const viewport: Viewport = { themeColor: "#fff8fa" };
 
 export default async function LocaleLayout({
   children,
