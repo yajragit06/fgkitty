@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/paths";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { branches } from "@/data/branches";
 import { BranchCards } from "@/components/home/sections";
 import { Container, PageHeader } from "@/components/ui/primitives";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
-  const { dict } = await resolveLocale(params);
-  return { title: dict.nav.branches, description: dict.branchesSection.subtitle };
+  const { locale, dict } = await resolveLocale(params);
+  return { title: dict.nav.branches, description: dict.branchesSection.subtitle, alternates: alternatesFor(locale, "/branches") };
 }
 
 export default async function BranchesPage({ params }: LocaleParams) {

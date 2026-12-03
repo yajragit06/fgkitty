@@ -11,3 +11,15 @@ export function switchLocalePath(pathname: string, to: Locale): string {
   parts[1] = to;
   return parts.join("/") || `/${to}`;
 }
+
+/** canonical + hreflang alternates for a locale-relative path, e.g. alternatesFor("ms", "/shop"). */
+export function alternatesFor(locale: Locale, path = "/") {
+  return {
+    canonical: href(locale, path),
+    languages: {
+      en: href("en", path),
+      ms: href("ms", path),
+      "x-default": href("en", path),
+    },
+  };
+}

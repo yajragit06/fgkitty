@@ -36,6 +36,37 @@ All content lives in `src/data/` and `src/i18n/`. Search for `TODO` to find valu
 5. **About story** in `src/i18n/*.ts` → `about`.
 6. **Domain:** set `site.url` (used for SEO metadata).
 
+## Deploy
+
+The site needs one environment variable. See `.env.example`:
+
+| Variable | Example | Used for |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | `https://fgkittypethouse.com` | canonical URLs, hreflang, sitemap, Open Graph |
+
+### Vercel (recommended)
+1. Go to [vercel.com/new](https://vercel.com/new) and import this GitHub repo. Vercel detects Next.js automatically, so leave the build settings as they are.
+2. Under **Environment Variables**, add `NEXT_PUBLIC_SITE_URL` with your final domain, then click **Deploy**.
+3. **Custom domain:** go to Project → Settings → Domains and add `fgkittypethouse.com` and `www.fgkittypethouse.com`. Then at your domain registrar:
+   - set an `A` record for `@` → `76.76.21.21`
+   - set a `CNAME` for `www` → `cname.vercel-dns.com`
+
+   Vercel adds HTTPS automatically.
+4. Every push to the production branch redeploys. Pull requests get preview URLs.
+
+### Netlify (alternative)
+1. Go to Netlify → Add new site → Import from Git and pick this repo. The Next.js runtime is installed automatically (build command `npm run build`).
+2. Add `NEXT_PUBLIC_SITE_URL` under Site configuration → Environment variables, then deploy.
+3. Add your domain under Domain management.
+
+### SEO built in
+- `/sitemap.xml`: every page and product in both languages, with hreflang alternates
+- `/robots.txt`: allows crawling and links to the sitemap
+- A canonical URL and `en`/`ms` hreflang on every page, plus Product JSON-LD on product pages
+- Open Graph share image generated per language (`/en/opengraph-image`)
+
+After launch, add the site to [Google Search Console](https://search.google.com/search-console) and submit `/sitemap.xml`. Then link the website from the Google Business profiles for both branches.
+
 ## Going full e-commerce later
 
 UI components never talk to data files or WhatsApp directly. They go through `src/lib/commerce.ts`:

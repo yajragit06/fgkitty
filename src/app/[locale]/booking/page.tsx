@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/paths";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { BookingForm } from "@/components/booking/BookingForm";
 import { Container, PageHeader } from "@/components/ui/primitives";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
-  const { dict } = await resolveLocale(params);
-  return { title: dict.booking.title, description: dict.booking.subtitle };
+  const { locale, dict } = await resolveLocale(params);
+  return { title: dict.booking.title, description: dict.booking.subtitle, alternates: alternatesFor(locale, "/booking") };
 }
 
 export default async function BookingPage({

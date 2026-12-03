@@ -6,7 +6,7 @@ import { ArrowLeft, Store } from "lucide-react";
 import { isLocale, locales, t } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { commerce } from "@/lib/commerce";
-import { href } from "@/lib/paths";
+import { alternatesFor, href } from "@/lib/paths";
 import { products } from "@/data/products";
 import { site } from "@/data/site";
 import { AddToCartButton } from "@/components/shop/AddToCartButton";
@@ -23,7 +23,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, slug } = await params;
   const product = commerce.getProduct(slug);
   if (!product || !isLocale(locale)) return {};
-  return { title: t(product.name, locale), description: t(product.description, locale) };
+  return {
+    title: t(product.name, locale),
+    description: t(product.description, locale),
+    alternates: alternatesFor(locale, `/shop/${slug}`),
+  };
 }
 
 export default async function ProductPage({ params }: Params) {

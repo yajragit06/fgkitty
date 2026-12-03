@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/paths";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { site } from "@/data/site";
@@ -8,8 +9,8 @@ import { ContactForm } from "@/components/booking/ContactForm";
 import { FacebookIcon, InstagramIcon } from "@/components/ui/BrandIcons";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
-  const { dict } = await resolveLocale(params);
-  return { title: dict.contact.title, description: dict.contact.subtitle };
+  const { locale, dict } = await resolveLocale(params);
+  return { title: dict.contact.title, description: dict.contact.subtitle, alternates: alternatesFor(locale, "/contact") };
 }
 
 export default async function ContactPage({ params }: LocaleParams) {

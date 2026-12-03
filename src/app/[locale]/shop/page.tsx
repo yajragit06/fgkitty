@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { t } from "@/i18n/config";
 import { commerce } from "@/lib/commerce";
-import { href } from "@/lib/paths";
+import { alternatesFor, href } from "@/lib/paths";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import type { CategoryId } from "@/data/products";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { Container, PageHeader, PlaceholderNote } from "@/components/ui/primitives";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
-  const { dict } = await resolveLocale(params);
-  return { title: dict.shop.title, description: dict.shop.subtitle };
+  const { locale, dict } = await resolveLocale(params);
+  return { title: dict.shop.title, description: dict.shop.subtitle, alternates: alternatesFor(locale, "/shop") };
 }
 
 export default async function ShopPage({

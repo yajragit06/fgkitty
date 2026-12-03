@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { House, Scissors, Stethoscope } from "lucide-react";
 import { t } from "@/i18n/config";
-import { href } from "@/lib/paths";
+import { alternatesFor, href } from "@/lib/paths";
 import { formatPrice } from "@/lib/format";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { services } from "@/data/services";
@@ -14,8 +14,8 @@ import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 const icons = { scissors: Scissors, home: House, stethoscope: Stethoscope };
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
-  const { dict } = await resolveLocale(params);
-  return { title: dict.services.title, description: dict.services.subtitle };
+  const { locale, dict } = await resolveLocale(params);
+  return { title: dict.services.title, description: dict.services.subtitle, alternates: alternatesFor(locale, "/services") };
 }
 
 export default async function ServicesPage({ params }: LocaleParams) {

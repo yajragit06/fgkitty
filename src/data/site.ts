@@ -8,7 +8,8 @@
 export const site = {
   name: "FG Kitty Pet House",
   shortName: "FG Kitty",
-  url: "https://fgkittypethouse.com", // TODO: confirm domain
+  /** Public URL. Set NEXT_PUBLIC_SITE_URL in your host (e.g. Vercel) — no trailing slash. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://fgkittypethouse.com").replace(/\/$/, ""), // TODO: confirm domain
   currency: "BND",
   country: "Brunei Darussalam",
   /** Main WhatsApp number (digits only, with country code) used when no branch is chosen. */

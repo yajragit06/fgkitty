@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/paths";
 import { HandHeart, MessageCircleHeart, Store } from "lucide-react";
 import { resolveLocale, type LocaleParams } from "@/lib/page";
 import { Container, PageHeader, PlaceholderNote, SectionHead } from "@/components/ui/primitives";
@@ -8,8 +9,8 @@ import { Cta } from "@/components/home/sections";
 const valueIcons = [HandHeart, MessageCircleHeart, Store];
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
-  const { dict } = await resolveLocale(params);
-  return { title: dict.nav.about, description: dict.about.lead };
+  const { locale, dict } = await resolveLocale(params);
+  return { title: dict.nav.about, description: dict.about.lead, alternates: alternatesFor(locale, "/about") };
 }
 
 export default async function AboutPage({ params }: LocaleParams) {
