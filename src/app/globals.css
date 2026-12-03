@@ -4,20 +4,20 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, sans-serif;
 
-  --color-cream: #fffaf3;
-  --color-sand: #f6eadb;
-  --color-ink: #1c1917;
-  --color-muted: #6b5f55;
-  --color-line: #ece0d1;
+  --color-cream: #fff8fa;
+  --color-sand: #fdeaf1;
+  --color-ink: #2b1a23;
+  --color-muted: #7d5f6c;
+  --color-line: #f5d9e4;
 
-  --color-brand-50: #fff4ec;
-  --color-brand-100: #ffe4d1;
-  --color-brand-200: #ffc8a3;
-  --color-brand-300: #ffa36b;
-  --color-brand-400: #fb8237;
-  --color-brand-500: #f26a1b;
-  --color-brand-600: #d9530d;
-  --color-brand-700: #b3410d;
+  --color-brand-50: #fdf2f6;
+  --color-brand-100: #fbe3ec;
+  --color-brand-200: #f6c4d7;
+  --color-brand-300: #ec9bbb;
+  --color-brand-400: #dd709b;
+  --color-brand-500: #cc4e7e;
+  --color-brand-600: #b23b69;
+  --color-brand-700: #8f2f54;
 
   --color-whatsapp: #25d366;
   --color-whatsapp-dark: #128c4b;

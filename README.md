@@ -23,7 +23,8 @@ All content lives in `src/data/` and `src/i18n/`. Search for `TODO` to find valu
 | --- | --- |
 | Shop name, main WhatsApp, phone, email, socials, **opening hours & Friday break** | `src/data/site.ts` |
 | Branches: address, phone, **WhatsApp per branch**, map location | `src/data/branches.ts` |
-| Products, categories, prices (BND), variants, stock | `src/data/products.ts` |
+| Products, categories, prices (BND, or `null` = "Price on request"), variants, stock | `src/data/products.ts` |
+| **Home carousel slides / promo posters** (optional `endsAt` date auto-hides a promo) | `src/data/banners.ts` + `public/images/posters/` |
 | Services offered on the booking form | `src/data/services.ts` |
 | Customer reviews | `src/data/reviews.ts` |
 | All page text (EN / MS) | `src/i18n/en.ts`, `src/i18n/ms.ts` |

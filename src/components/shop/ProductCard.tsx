@@ -9,9 +9,11 @@ import { href } from "@/lib/paths";
 import { Badge } from "@/components/ui/primitives";
 
 export function ProductCard({ product, locale, dict }: { product: Product; locale: Locale; dict: Dictionary["shop"] }) {
-  const minPrice = product.variants?.length
-    ? Math.min(...product.variants.map((v) => v.priceBND))
-    : product.priceBND;
+  const prices = (product.variants?.length ? product.variants.map((v) => v.priceBND) : [product.priceBND]).filter(
+    (p): p is number => p != null,
+  );
+  const minPrice = prices.length ? Math.min(...prices) : null;
+  const multiple = (product.variants?.length ?? 0) > 1;
   const cat = categories.find((c) => c.id === product.category);
 
   return (
@@ -19,7 +21,7 @@ export function ProductCard({ product, locale, dict }: { product: Product; local
       href={href(locale, `/shop/${product.slug}`)}
       className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-white transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-100"
     >
-      <div className="relative aspect-square bg-sand">
+      <div className="relative aspect-[4/5] bg-sand">
         <Image
           src={product.images[0]}
           alt={t(product.name, locale)}
@@ -39,8 +41,14 @@ export function ProductCard({ product, locale, dict }: { product: Product; local
           {t(product.name, locale)}
         </h3>
         <p className="mt-auto pt-3 font-semibold text-ink">
-          {product.variants?.length ? <span className="text-sm font-normal text-muted">{dict.from} </span> : null}
-          {formatPrice(minPrice, locale)}
+          {minPrice == null ? (
+            <span className="text-sm font-medium text-brand-600">{dict.priceOnRequest}</span>
+          ) : (
+            <>
+              {multiple ? <span className="text-sm font-normal text-muted">{dict.from} </span> : null}
+              {formatPrice(minPrice, locale)}
+            </>
+          )}
         </p>
       </div>
     </Link>

@@ -29,12 +29,12 @@ export function AddToCartButton({
   return (
     <div className="space-y-6">
       <p className="text-3xl font-bold" data-testid="product-price">
-        {formatPrice(price, locale)}
+        {price == null ? dict.priceOnRequest : formatPrice(price, locale)}
       </p>
 
       {variants.length > 0 && (
         <fieldset>
-          <legend className="mb-2 text-sm font-medium">{dict.size}</legend>
+          <legend className="mb-2 text-sm font-medium">{product.real ? dict.flavour : dict.size}</legend>
           <div className="flex flex-wrap gap-2">
             {variants.map((v) => (
               <button

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   Bone,
@@ -23,30 +24,37 @@ import { buttonClass } from "@/components/ui/button";
 import { Container, SectionHead, Badge } from "@/components/ui/primitives";
 import { InstagramIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { HeroIllustration } from "./HeroIllustration";
+import { Carousel } from "./Carousel";
+import { activeBanners, type Banner } from "@/data/banners";
+import { todayISO } from "@/lib/hours";
 
 type P = { locale: Locale; dict: Dictionary };
 
-export function Hero({ locale, dict }: P) {
+const slideGrid =
+  "grid items-center gap-5 px-1 pt-5 pb-4 md:min-h-[560px] md:grid-cols-2 md:gap-8 md:px-16 md:pt-10 md:pb-8 lg:gap-14 lg:px-20";
+
+/** Slide 1: the original brand hero. */
+function HeroSlide({ locale, dict }: P) {
   const h = dict.hero;
   return (
-    <Container className="grid items-center gap-10 pt-10 pb-16 md:grid-cols-2 md:pt-16 lg:gap-16 lg:pb-24">
+    <div className={slideGrid}>
       <div className="order-2 md:order-1">
         <p className="inline-flex items-center gap-2 rounded-full bg-brand-100 px-3 py-1 text-sm font-semibold text-brand-700">
           <Heart className="h-4 w-4 fill-current" /> {h.eyebrow}
         </p>
-        <h1 className="mt-5 text-4xl leading-[1.05] font-bold sm:text-5xl lg:text-6xl">
+        <h1 className="mt-4 text-3xl leading-[1.05] font-bold sm:mt-5 sm:text-5xl lg:text-6xl">
           {h.title} <span className="text-brand-500">{h.titleAccent}</span>
         </h1>
-        <p className="mt-5 max-w-xl text-lg text-muted">{h.subtitle}</p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link href={href(locale, "/shop")} className={buttonClass("primary", "lg")}>
+        <p className="mt-4 max-w-xl text-base text-muted sm:mt-5 sm:text-lg">{h.subtitle}</p>
+        <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
+          <Link href={href(locale, "/shop")} className={buttonClass("primary", "md", "sm:px-7 sm:py-3.5 sm:text-base")}>
             {h.ctaShop}
           </Link>
-          <Link href={href(locale, "/booking?service=grooming")} className={buttonClass("outline", "lg")}>
+          <Link href={href(locale, "/booking?service=grooming")} className={buttonClass("outline", "md", "sm:px-7 sm:py-3.5 sm:text-base")}>
             <Scissors className="h-5 w-5" /> {h.ctaBook}
           </Link>
         </div>
-        <dl className="mt-10 flex gap-10">
+        <dl className="mt-6 flex gap-10 sm:mt-10">
           <div>
             <dt className="text-sm text-muted">{h.stat1}</dt>
             <dd className="font-display text-3xl font-bold">{branches.length}</dd>
@@ -60,8 +68,63 @@ export function Hero({ locale, dict }: P) {
         </dl>
       </div>
       <div className="order-1 md:order-2">
-        <HeroIllustration className="mx-auto w-full max-w-md md:max-w-none" />
+        <HeroIllustration className="mx-auto w-full max-w-[220px] sm:max-w-sm md:max-w-md" />
       </div>
+    </div>
+  );
+}
+
+/** Poster slides from src/data/banners.ts. */
+function BannerSlide({ banner, locale }: { banner: Banner; locale: Locale }) {
+  return (
+    <div className={slideGrid}>
+      <div className="order-2 md:order-1">
+        <p className="inline-flex items-center gap-2 rounded-full bg-brand-100 px-3 py-1 text-sm font-semibold text-brand-700">
+          <Sparkles className="h-4 w-4" /> {t(banner.eyebrow, locale)}
+        </p>
+        <h2 className="mt-4 text-3xl leading-[1.05] font-bold sm:mt-5 sm:text-5xl lg:text-6xl">{t(banner.title, locale)}</h2>
+        <p className="mt-5 hidden max-w-xl text-lg text-muted sm:block">{t(banner.text, locale)}</p>
+        <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
+          <Link href={href(locale, banner.cta.href)} className={buttonClass("brand", "md", "sm:px-7 sm:py-3.5 sm:text-base")}>
+            {t(banner.cta.label, locale)}
+          </Link>
+          {banner.cta2 && (
+            <Link href={href(locale, banner.cta2.href)} className={buttonClass("outline", "md", "sm:px-7 sm:py-3.5 sm:text-base")}>
+              {t(banner.cta2.label, locale)}
+            </Link>
+          )}
+        </div>
+      </div>
+      <div className="order-1 md:order-2">
+        <Link
+          href={href(locale, banner.cta.href)}
+          className="relative mx-auto block aspect-[4/5] w-full max-w-[230px] overflow-hidden rounded-3xl sm:rounded-[2rem] shadow-xl shadow-brand-200/60 transition hover:-translate-y-1 sm:max-w-xs md:max-w-[400px]"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          <Image
+            src={banner.image}
+            alt={t(banner.imageAlt, locale)}
+            fill
+            sizes="(min-width: 768px) 400px, 320px"
+            className="object-cover"
+          />
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+export function Hero({ locale, dict }: P) {
+  const slides = activeBanners(todayISO());
+  return (
+    <Container>
+      <Carousel label={dict.carousel.label} labels={dict.carousel}>
+        <HeroSlide locale={locale} dict={dict} />
+        {slides.map((b) => (
+          <BannerSlide key={b.id} banner={b} locale={locale} />
+        ))}
+      </Carousel>
     </Container>
   );
 }

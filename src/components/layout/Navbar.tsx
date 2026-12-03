@@ -34,7 +34,7 @@ export function Navbar({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
     <header className="sticky top-0 z-40 border-b border-line/70 bg-cream/85 backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link href={href(locale)} aria-label={site.name}>
-          <Logo name={site.name} />
+          <Logo name={site.name} priority />
         </Link>
 
         <nav className="hidden lg:block" aria-label="Main">
